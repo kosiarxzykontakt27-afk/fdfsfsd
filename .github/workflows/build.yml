@@ -25,19 +25,22 @@ jobs:
           gradle-version: 8.12
 
       - name: Build jar
-        run: gradle build --no-daemon
+        run: |
+          DIR=$(dirname "$(find . -name build.gradle -not -path './.git/*' | head -n1)")
+          echo "Projekt znaleziony w: $DIR"
+          gradle -p "$DIR" build --no-daemon
 
       - name: Upload jar as artifact
         uses: actions/upload-artifact@v4
         with:
           name: ElevenClient-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
 
       - name: Publish GitHub Release (on tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            build/libs/*.jar
+            **/build/libs/*.jar
