@@ -1,6 +1,7 @@
 package pl.elevenclients.module;
 
 import net.minecraft.client.gui.DrawContext;
+import pl.elevenclients.gui.Draw;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
